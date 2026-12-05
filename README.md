@@ -1,2 +1,1 @@
-# moodle
-HTML apps, GenAI prompts and skills for Moodle
+# HTML apps, GenAI prompts and skills for Moodle
