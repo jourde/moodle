@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-Moodle course to offline HTML
+Moodle course to offline HTML and Word
 Copyright (c) 2026 François Jourde
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -27,7 +27,7 @@ Includes JSZip 3.10.1 (MIT or GPLv3), which includes pako (MIT); its notice is k
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moodle course to offline HTML</title>
+<title>Moodle course to offline HTML and Word</title>
 <style>
 :root{
   --navy:#1F4E79; --gold:#D98E04; --mariner:#2E6DA4; --lightblue:#DCE6F0; --mud:#5F6368;
@@ -90,6 +90,15 @@ td select{padding:4px 6px}
 .status{margin-top:16px;font-weight:bold}
 .status.error{color:var(--red)}
 .hidden{display:none}
+.fmtbar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--ltgray)}
+.fmtlabel{font-weight:bold;font-size:17px;color:var(--navy)}
+.seg{display:inline-flex;border:1px solid var(--navy);border-radius:var(--radius-sm);overflow:hidden}
+.seg label{display:block;cursor:pointer}.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;padding:10px 24px;font-weight:bold;color:var(--navy);background:#fff}
+.seg label+label span{border-left:1px solid var(--navy)}
+.seg input:checked+span{background:var(--navy);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:-3px}
+.fmtbar .hint{margin:0;flex-basis:100%}
 .dim{color:var(--mud)}
 details.more{background:#fff;border-radius:var(--radius-md);padding:12px 20px;margin-top:28px}
 details summary{cursor:pointer;color:var(--navy);font-weight:bold;font-size:17px;line-height:30px}
@@ -103,7 +112,7 @@ footer.legal a{color:#fff}
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <div class="titlebar">
   <div>
-    <h1 data-i18n="title">Moodle course to offline HTML</h1>
+    <h1 data-i18n="title">Moodle course to offline HTML and Word</h1>
     <p data-i18n="subtitle"></p>
   </div>
 </div>
@@ -162,21 +171,10 @@ footer.legal a{color:#fff}
       </div>
     </div>
 
-    <div class="grid2">
-      <div>
-        <h3 data-i18n="quizH"></h3>
-        <label class="c"><input type="checkbox" id="optQuiz"><span data-i18n="optQuiz"></span></label>
-        <label class="c" id="answersLbl"><input type="checkbox" id="optAnswers"><span data-i18n="optAnswers"></span></label>
-        <label class="c" id="feedbackLbl"><input type="checkbox" id="optFeedback"><span data-i18n="optFeedback"></span></label>
-      </div>
-      <div>
-        <h3 id="fmtH" data-i18n="fmtH"></h3>
-        <div role="radiogroup" aria-labelledby="fmtH">
-          <label class="c"><input type="radio" name="fmt" value="html" checked><span data-i18n="fmtHtml"></span></label>
-          <label class="c"><input type="radio" name="fmt" value="docx"><span data-i18n="fmtDocx"></span></label>
-        </div>
-      </div>
-    </div>
+    <h3 data-i18n="quizH"></h3>
+    <label class="c"><input type="checkbox" id="optQuiz"><span data-i18n="optQuiz"></span></label>
+    <label class="c" id="answersLbl"><input type="checkbox" id="optAnswers"><span data-i18n="optAnswers"></span></label>
+    <label class="c" id="feedbackLbl"><input type="checkbox" id="optFeedback"><span data-i18n="optFeedback"></span></label>
 
     <h3 data-i18n="typesH"></h3>
     <div class="hint" data-i18n="typesHint"></div>
@@ -213,6 +211,14 @@ footer.legal a{color:#fff}
       </div>
     </details>
 
+    <div class="fmtbar">
+      <span class="fmtlabel" id="fmtH" data-i18n="fmtH"></span>
+      <div class="seg" role="radiogroup" aria-labelledby="fmtH">
+        <label><input type="radio" name="fmt" value="html" checked><span>HTML</span></label>
+        <label><input type="radio" name="fmt" value="docx"><span>Word</span></label>
+      </div>
+      <span class="hint" id="fmtHint" aria-live="polite"></span>
+    </div>
     <div class="row"><button class="btn" id="go" data-i18n="go"></button></div>
     <p class="status" id="genStatus" role="status" aria-live="polite"></p>
   </section>
@@ -267,8 +273,8 @@ const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},
 /* ============================ language ============================ */
 const I18N = {
 en:{
-  skip:"Skip to content", title:"Moodle course to offline HTML",
-  subtitle:"Turn a Moodle course backup (.mbz) into a single HTML file that participants can download and read offline.",
+  skip:"Skip to content", title:"Moodle course to offline HTML and Word",
+  subtitle:"Turn a Moodle course backup (.mbz) into a single HTML file or Word document that participants can download and read offline.",
   notice:"<strong>Your file stays on this computer.</strong> The backup is read and converted entirely inside your browser: nothing is uploaded or sent anywhere, and no AI is involved. When you export the backup in Moodle, untick <em>Include enrolled users</em> so that no participant data travels with it.",
   pdWarnH:"Personal data: approval required",
   pdConfirm:"I confirm that this backup contains no personal data, or that processing it has been approved.",
@@ -288,7 +294,7 @@ en:{
   quizH:"Quizzes", optQuiz:"Include quizzes (Moodle quizzes and quiz-type H5P content), as questions to answer on paper",
   optAnswers:"Show the correct answer next to each question",
   optFeedback:"Show all the feedback next to each question (and the overall feedback at the end of each quiz)",
-  fmtH:"Export format", fmtHtml:"HTML file (one file, opens in any browser)", fmtDocx:"Word document (.docx, editable in Word, LibreOffice or Google Docs)",
+  fmtH:"Export as", fmtHtml:"HTML: one file that opens in any browser, on any device, without an internet connection.", fmtDocx:"Word: a .docx document to edit, annotate or print, in Word, LibreOffice or Google Docs.",
   goDocx:"Create the Word document",
   oLabAnswer:"Answer", oLabCorrect:"Correct", oLabFeedback:"Feedback", oOverallFb:"Overall feedback", oFeedback:"Feedback:", oIfCorrect:"If correct:", oIfPartial:"If partially correct:",
   oIfWrong:"If incorrect:", oIfChosen:"if chosen:", oIfNotChosen:"if not chosen:", oTip:"Tip:", oHint:"Hint {n}:", oKwIn:"If your answer mentions “{w}”:", oKwOut:"If your answer does not mention “{w}”:", oSample:"Sample answer:", oGraderInfo:"Information for graders:",
@@ -308,8 +314,8 @@ en:{
   accentWarn:"This colour is too light to read on white: choose a darker one.",
   colophon:"Licence and disclaimer (shown at the end of the file)", colophonHint:"Plain text or simple HTML.",
   reset:"Reset to default settings", remember:"Your settings are remembered in this browser.",
-  go:"Create the offline file", s3:"3. Download and check", download:"Download the file", preview:"Open a preview",
-  report:"Conversion report", footer:"Moodle backup (.mbz) to offline HTML. Runs entirely in your browser.", mit:"MIT licence", jszip:"Includes JSZip (MIT).",
+  go:"Create the HTML file", s3:"3. Download and check", download:"Download the file", preview:"Open a preview",
+  report:"Conversion report", footer:"Moodle backup (.mbz) to offline HTML and Word. Runs entirely in your browser.", mit:"MIT licence", jszip:"Includes JSZip (MIT).",
   reading:"Reading {name}…", loaded:"{course}: {s} sections, {n} items.", creating:"Creating the offline file…", done:"Done.", error:"Error: {msg}",
   noSection:"Select at least one section.",
   notMbz:"This file does not look like a Moodle backup (.mbz).", noBackupXml:"moodle_backup.xml is missing: this is not a Moodle course backup.",
@@ -1163,7 +1169,7 @@ ${h("Heading1","heading 1",32,0)}${h("Heading2","heading 2",26,1)}${h("Heading3"
     zip.file("[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="gif" ContentType="image/gif"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>`);
     zip.file("_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>`);
     zip.file("docProps/core.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xe(title)}</dc:title><dc:language>${xe(lang)}</dc:language><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${now}</dcterms:modified></cp:coreProperties>`);
-    zip.file("docProps/app.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Moodle course to offline HTML</Application></Properties>`);
+    zip.file("docProps/app.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Moodle course to offline HTML and Word</Application></Properties>`);
     zip.file("word/document.xml",doc);
     zip.file("word/styles.xml",this.styles());
     zip.file("word/numbering.xml",this.numbering());
@@ -1261,7 +1267,7 @@ function loadSettings(){let s={};try{s=JSON.parse(store.get("mbz.settings")||"{}
 function readSettings(){const s={imgMax:$("optImgMax").value,accent:$("optAccent").value,format:(document.querySelector('input[name=fmt]:checked')||{value:"html"}).value};for(const[k,id]of Object.entries(OPT_IDS))s[k]=$(id).checked;return s}
 function saveSettings(){store.set("mbz.settings",JSON.stringify(readSettings()))}
 function applySettings(s){const fr=document.querySelector(`input[name=fmt][value="${s.format==="docx"?"docx":"html"}"]`);if(fr)fr.checked=true;syncFormat();for(const[k,id]of Object.entries(OPT_IDS))$(id).checked=!!s[k];$("optImgMax").value=s.imgMax;$("optAccent").value=s.accent;checkAccent()}
-function syncFormat(){const docx=(document.querySelector('input[name=fmt]:checked')||{}).value==="docx";$("go").textContent=t(docx?"goDocx":"go");
+function syncFormat(){const docx=(document.querySelector('input[name=fmt]:checked')||{}).value==="docx";$("go").textContent=t(docx?"goDocx":"go");$("fmtHint").textContent=t(docx?"fmtDocx":"fmtHtml");
   const q=$("optQuiz").checked;$("optAnswers").disabled=!q;$("optFeedback").disabled=!q;$("answersLbl").classList.toggle("dim",!q);$("feedbackLbl").classList.toggle("dim",!q)}
 function checkAccent(){$("accentWarn").classList.toggle("hidden",contrast($("optAccent").value,"#ffffff")>=4.5)}
 function fileName(x,ext){return (x||"Course").normalize("NFC").replace(/[^\p{L}\p{N} ._-]+/gu," ").replace(/\s+/g," ").trim().slice(0,90)+t("oSuffix")+"."+(ext||"html")}
