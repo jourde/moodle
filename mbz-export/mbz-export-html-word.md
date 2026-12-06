@@ -1,4 +1,4 @@
-# Moodle course to offline Word and HTML
+# Moodle course to offline HTML and Word
 
 Turn a Moodle course backup (`.mbz`) into a single file that participants can download and read offline: an HTML file or a Word document (`.docx`), with text, images and links. Quizzes are included by default as questions to answer on paper, and can be left out.
 
@@ -17,7 +17,7 @@ Before it accepts a file, the app asks you to confirm that the backup contains n
 1. **Export the course backup in Moodle.** In *Course reuse > Backup*, untick *Include enrolled users* so that no participant data ends up in the file. Download the `.mbz`.
 2. **Open the app.** Open `index.html` in a recent browser (Chrome, Edge, Firefox or Safari), or use the GitHub Pages link if one is published.
 3. **Tick the personal-data confirmation**, then **drop the `.mbz`** onto the page.
-4. **Check the settings**, then select *Create the offline file*.
+4. **Check the settings**, choose **HTML** or **Word** with the *Export as* button (HTML by default), then select *Create the HTML file* or *Create the Word document*.
 5. **Download** the file, open the preview (HTML only) to check it, and read the conversion report.
 
 You can share the offline file as it is (for example, as a File resource in the Moodle course). Images are embedded, so everything is in one file.
@@ -37,13 +37,13 @@ You can share the offline file as it is (for example, as a File resource in the 
 
 | Setting | What it does |
 |---|---|
-| Export format | HTML file (default) or Word document (`.docx`, editable in Word, LibreOffice or Google Docs) |
+| Export as | A two-way button just above *Create*: **HTML** (default), one file that opens in any browser, or **Word**, a `.docx` to edit, annotate or print in Word, LibreOffice or Google Docs |
 | Quizzes | Included by default as questions to answer on paper. Two further options, both on by default: the correct answer under each question, and all the feedback under each question |
 | Sections to include | Export the whole course or only some sections |
 | Include H5P content | Yes or no |
 | Image size | Original, large (1,600 px), medium (1,200 px, default) or small (800 px); large images are also compressed |
 | Include section images | Off by default: the picture that identifies a section (an image in the section summary, or a tile or grid image from the course format) is left out. Pictures inside the sections are always kept |
-| What happens to each type of item | Include, text only (no link) or leave out, per activity type. Feedback activities (often surveys) are left out by default |
+| What happens to each type of item | Include, text only (no link) or leave out, per activity type. Feedback activities, shown as "Feedback (survey activity)", are left out by default |
 | More options | Images, section summaries, activity descriptions, removing the course's own formatting, hidden items, table of contents, link addresses in brackets, a page break per section when printing, accent colour, licence text |
 
 Settings are remembered in your browser. *Reset to default settings* restores them.
@@ -64,6 +64,6 @@ Moodle 2.x to 4.x backups (tested on a real Moodle course with subsections and q
 
 ## Licence
 
-MIT, see [LICENSE](../LICENSE). The app bundles [JSZip](https://github.com/Stuk/jszip) (MIT or GPLv3) and pako (MIT).
+MIT, see [LICENSE](LICENSE). The app bundles [JSZip](https://github.com/Stuk/jszip) (MIT or GPLv3) and pako (MIT).
 
 The licence covers the app only. Offline files made with it contain your course content and keep the licence of that content.
