@@ -64,6 +64,6 @@ Moodle 2.x to 4.x backups (tested on a real Moodle course with subsections and q
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). The app bundles [JSZip](https://github.com/Stuk/jszip) (MIT or GPLv3) and pako (MIT).
+MIT, see [LICENSE](../LICENSE). The app bundles [JSZip](https://github.com/Stuk/jszip) (MIT or GPLv3) and pako (MIT).
 
 The licence covers the app only. Offline files made with it contain your course content and keep the licence of that content.
