@@ -19,3 +19,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-------------------------------------------------------------------------------
+Third-party code bundled in index.html
+
+JSZip 3.10.1, (c) 2009-2016 Stuart Knightley, dual-licensed under the MIT
+licence or GPLv3 (used here under the MIT licence).
+https://github.com/Stuk/jszip/blob/main/LICENSE.markdown
+
+JSZip includes pako, (c) 2014-2017 Vitaly Puzrin and Andrei Tuputcyn,
+MIT licence. https://github.com/nodeca/pako/blob/main/LICENSE
